@@ -6,6 +6,7 @@ import {
   SignUpButton,
   UserButton,
 } from "@clerk/nextjs";
+import Link from "next/link";
 import { Link2 } from "lucide-react";
 import { Roboto } from "next/font/google";
 import { Suspense } from "react";
@@ -36,25 +37,28 @@ export default function RootLayout({
               aria-label="Main navigation"
               className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-6 sm:px-10 lg:px-12"
             >
-              <a href="/" className="inline-flex items-center gap-2.5">
+              <Link href="/" className="inline-flex items-center gap-2.5">
                 <span className="flex size-9 items-center justify-center rounded-xl bg-primary text-primary-foreground">
                   <Link2 aria-hidden="true" className="size-4" />
                 </span>
                 <span className="text-xl font-semibold tracking-[-0.05em]">
                   snip<span className="text-muted-foreground">.</span>
                 </span>
-              </a>
+              </Link>
 
               <div className="hidden items-center gap-8 text-sm text-muted-foreground md:flex">
-                <a className="transition-colors hover:text-foreground" href="#features">
+                <Link
+                  className="transition-colors hover:text-foreground"
+                  href="#features"
+                >
                   Features
-                </a>
-                <a
+                </Link>
+                <Link
                   className="transition-colors hover:text-foreground"
                   href="#how-it-works"
                 >
                   How it works
-                </a>
+                </Link>
               </div>
 
               <Suspense
@@ -77,6 +81,12 @@ export default function RootLayout({
                     </SignUpButton>
                   </Show>
                   <Show when="signed-in">
+                    <Link
+                      className="rounded-lg px-3 py-2 text-sm font-medium transition-colors hover:bg-muted hover:text-foreground"
+                      href="/dashboard"
+                    >
+                      Dashboard
+                    </Link>
                     <UserButton />
                   </Show>
                 </div>
@@ -86,9 +96,12 @@ export default function RootLayout({
           {children}
           <footer className="border-t border-border">
             <div className="mx-auto flex max-w-7xl flex-col gap-4 px-6 py-7 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-10 lg:px-12">
-              <a href="/" className="font-semibold tracking-tight text-foreground">
+              <Link
+                href="/"
+                className="font-semibold tracking-tight text-foreground"
+              >
                 snip.
-              </a>
+              </Link>
               <p>Short links for the things worth sharing.</p>
               <p>© snip. All rights reserved.</p>
             </div>
