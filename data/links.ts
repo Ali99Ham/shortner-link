@@ -1,6 +1,6 @@
 import "server-only";
 
-import { and, desc, eq, ne } from "drizzle-orm";
+import { and, desc, eq, gt, isNull, ne, or } from "drizzle-orm";
 import { getDb } from "@/db";
 import { linksTable } from "@/db/schema";
 
@@ -17,15 +17,21 @@ export async function listLinksForUser(userId: string) {
     .orderBy(desc(linksTable.createdAt));
 }
 
-export async function getLinkBySlug(slug: string) {
+export async function getActiveLinkBySlug(slug: string) {
   const [link] = await getDb()
     .select({
-      slug: linksTable.slug,
       destinationUrl: linksTable.destinationUrl,
-      expiresAt: linksTable.expiresAt,
     })
     .from(linksTable)
-    .where(eq(linksTable.slug, slug))
+    .where(
+      and(
+        eq(linksTable.slug, slug),
+        or(
+          isNull(linksTable.expiresAt),
+          gt(linksTable.expiresAt, new Date())
+        )
+      )
+    )
     .limit(1);
 
   return link ?? null;
