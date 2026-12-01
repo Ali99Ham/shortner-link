@@ -7,8 +7,9 @@ import {
   Sparkles,
   Zap,
 } from "lucide-react";
-import { SignUpButton } from "@clerk/nextjs";
+import { Show, SignUpButton } from "@clerk/nextjs";
 import { Button } from "@/components/ui/button";
+import { Suspense } from "react";
 
 const features = [
   {
@@ -73,12 +74,16 @@ export default function Home() {
               share them with a little more confidence.
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <SignUpButton mode="modal">
-                <Button size="lg" className="h-12 px-5 text-base">
-                  Create your first link
-                  <ArrowRight data-icon="inline-end" />
-                </Button>
-              </SignUpButton>
+              <Suspense fallback={null}>
+                <Show when="signed-out">
+                  <SignUpButton mode="modal">
+                    <Button size="lg" className="h-12 px-5 text-base">
+                      Create your first link
+                      <ArrowRight data-icon="inline-end" />
+                    </Button>
+                  </SignUpButton>
+                </Show>
+              </Suspense>
               <a
                 href="#how-it-works"
                 className="inline-flex h-12 items-center justify-center gap-2 rounded-lg px-5 text-sm font-medium text-foreground transition-colors hover:bg-muted"
@@ -243,12 +248,16 @@ export default function Home() {
             No complicated workflow. Just add your link, give it a name, and
             you&apos;re ready to go.
           </p>
-          <SignUpButton mode="modal">
-            <Button size="lg" className="mt-8">
-              Give it a try
-              <ArrowRight data-icon="inline-end" />
-            </Button>
-          </SignUpButton>
+          <Suspense fallback={null}>
+            <Show when="signed-out">
+              <SignUpButton mode="modal">
+                <Button size="lg" className="mt-8">
+                  Give it a try
+                  <ArrowRight data-icon="inline-end" />
+                </Button>
+              </SignUpButton>
+            </Show>
+          </Suspense>
         </div>
 
         <div className="divide-y divide-border rounded-2xl border border-border bg-card">
@@ -288,16 +297,20 @@ export default function Home() {
               simpler.
             </p>
           </div>
-          <SignUpButton mode="modal">
-            <Button
-              size="lg"
-              variant="secondary"
-              className="h-12 shrink-0 px-5 text-base"
-            >
-              Get started for free
-              <ArrowRight data-icon="inline-end" />
-            </Button>
-          </SignUpButton>
+          <Suspense fallback={null}>
+            <Show when="signed-out">
+              <SignUpButton mode="modal">
+                <Button
+                  size="lg"
+                  variant="secondary"
+                  className="h-12 shrink-0 px-5 text-base"
+                >
+                  Get started for free
+                  <ArrowRight data-icon="inline-end" />
+                </Button>
+              </SignUpButton>
+            </Show>
+          </Suspense>
         </div>
       </section>
     </main>
